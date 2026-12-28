@@ -16,9 +16,9 @@ Every project shows:
 - **Reproducibility:** one command fetches the public data and reruns everything; tests guard against leakage; CI runs on every push.
 - **Stated limits:** what the result does not show, and what would change it.
 
-> Each project lives in its own private repository with code, tests, an executed notebook, charts and a write-up. Access is available on request.
+> Each project lives in its own private repository with code, tests, an executed notebook, charts and a write-up. Access is available on request: [ml-ai-works.ovary089@aleeas.com](mailto:ml-ai-works.ovary089@aleeas.com).
 
-**Jump to:** [At a glance](#at-a-glance) · [Highlights](#highlights) · [Architecture](#architecture) · [Projects](#projects) · [Skills](#skills-covered) · [Tech stack](#tech-stack)
+**Jump to:** [At a glance](#at-a-glance) · [Highlights](#highlights) · [Architecture](#architecture) · [Projects](#projects) · [Skills](#skills-covered) · [Tech stack](#tech-stack) · [Contact](#contact)
 
 ## At a glance
 
@@ -742,3 +742,7 @@ flowchart LR
 - **LLMs:** Claude (prompting, vision, grading), Inspect evals
 - **Recommenders and optimisation:** implicit (ALS), linear and mixed-integer programming (HiGHS)
 - **Production:** FastAPI, Docker, MLflow, pytest, ruff, uv, GitHub Actions
+
+## Contact
+
+Questions, collaboration or access to a project repo: **[ml-ai-works.ovary089@aleeas.com](mailto:ml-ai-works.ovary089@aleeas.com)**
