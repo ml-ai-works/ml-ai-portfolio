@@ -6,6 +6,8 @@
 
 Energy · hardware reliability · retail · banking · healthcare · media · remote sensing · back-office documents · decision support
 
+**[nextgendataeng.com](https://nextgendataeng.com)**
+
 </div>
 
 Every project shows:
@@ -16,7 +18,7 @@ Every project shows:
 - **Reproducibility:** one command fetches the public data and reruns everything; tests guard against leakage; CI runs on every push.
 - **Stated limits:** what the result does not show, and what would change it.
 
-> Each project lives in its own private repository with code, tests, an executed notebook, charts and a write-up. Access is available on request: [ml-ai-works.ovary089@aleeas.com](mailto:ml-ai-works.ovary089@aleeas.com).
+> Each project lives in its own private repository with code, tests, an executed notebook, charts and a write-up. Access is available on request: [han-sar@nextgendataeng.com](mailto:han-sar@nextgendataeng.com).
 
 **Jump to:** [At a glance](#at-a-glance) · [Highlights](#highlights) · [Architecture](#architecture) · [Projects](#projects) · [Skills](#skills-covered) · [Tech stack](#tech-stack) · [Contact](#contact)
 
@@ -745,4 +747,4 @@ flowchart LR
 
 ## Contact
 
-Questions, collaboration or access to a project repo: **[ml-ai-works.ovary089@aleeas.com](mailto:ml-ai-works.ovary089@aleeas.com)**
+Questions, collaboration or access to a project repo: **[han-sar@nextgendataeng.com](mailto:han-sar@nextgendataeng.com)** · Website: **[nextgendataeng.com](https://nextgendataeng.com)**
