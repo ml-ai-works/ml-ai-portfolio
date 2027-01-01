@@ -2,9 +2,9 @@
 
 # Machine learning and AI portfolio
 
-**17 end-to-end projects** · forecasting · classification · causal inference · experiments · recommenders · deep learning · LLM apps and evaluation · optimisation
+**18 end-to-end projects** · forecasting · classification · causal inference · experiments · recommenders · deep learning · LLM apps and evaluation · optimisation · data engineering
 
-Energy · hardware reliability · retail · banking · healthcare · media · remote sensing · back-office documents · decision support
+Energy · hardware reliability · retail · banking · healthcare · media · remote sensing · back-office documents · decision support · real estate and GIS
 
 **[nextgendataeng.com](https://nextgendataeng.com)**
 
@@ -43,6 +43,7 @@ Every project shows:
 | 06 | [Satellite vision](#06--satellite-vision) | Remote sensing | Fine-tuned ResNet: **93.8%** with 216 labels, 98.7% with all; a CNN from scratch gets 80.7% with 216 |
 | 07 | [Battery optimization](#07--battery-optimization) | Energy | Forecast-driven schedule captures **76%** of hindsight profit; 3× a clock rule |
 | 08 | [Project risk simulation](#08--project-risk-simulation) | Project management | The usual plan is met by **15%** of projects; a P90 calibrated on past projects holds for **94%**, expert ranges' for 55% |
+| 18 | [Public-records crawler](#18--public-records-crawler) | Real estate / GIS | 9 live sources into PostGIS; permits linked to the right parcel **99.6%** of the time vs 68.2% by exact address; every planted breaking change caught |
 
 ## Highlights
 
@@ -81,11 +82,14 @@ flowchart LR
     common --> ai
     decisions["Decisions under uncertainty<br/>07 08"]
     common --> decisions
+    data["Data engineering<br/>18"]
+    common --> data
     ship["Each project repo<br/>code + tests · executed notebook<br/>charts · write-up · study guide"]
     forecast --> ship
     customers --> ship
     ai --> ship
     decisions --> ship
+    data --> ship
     ship --> ci["CI on every push<br/>tests · lint · Docker build"]
 ```
 
@@ -718,6 +722,44 @@ flowchart LR
 
 </details>
 
+### Data engineering
+
+#### 18 · Public-records crawler
+
+*Real estate / GIS* · **Can we collect parcels, zoning, flood zones and permits from public sites, notice when a source changes, and link each permit to its parcel?**
+
+<img src="images/18.png" alt="Public-records crawler result chart" width="640">
+
+- **Result:** 9 live sources into PostGIS; permits linked to the right parcel **99.6%** of the time vs 68.2% by exact address; every planted breaking change caught
+- **Key concepts:** ArcGIS REST, Socrata, PDF parsing, Playwright, PostGIS, Change detection, Versioned loads
+- **Data:** Austin and Travis County public records
+- **Repository:** [public-records-crawler](https://github.com/ml-ai-works/public-records-crawler) (private)
+
+<details><summary>Pipeline</summary>
+
+```mermaid
+flowchart LR
+    s00["9 public sources: ArcGIS REST · Socrata · HTML page · PDF"]:::data
+    s10["Polite client: robots.txt, pacing, retries; raw zone"]:::prep
+    s20["Schema, volume, blanks, codes, geometry checks"]:::model
+    s21["Versioned loads into PostGIS"]:::model
+    s30["Parcel-match check · planted changes · replay"]:::eval
+    s40["Parcel layers + source health table"]:::out
+    s00 --> s10
+    s10 --> s20
+    s10 --> s21
+    s20 --> s30
+    s21 --> s30
+    s30 --> s40
+    classDef data fill:#ddf4ff,stroke:#0969da,color:#0a3069
+    classDef prep fill:#f6f8fa,stroke:#6e7781,color:#24292f
+    classDef model fill:#fbefff,stroke:#8250df,color:#3e1f79
+    classDef eval fill:#fff8c5,stroke:#9a6700,color:#4d2d00
+    classDef out fill:#dafbe1,stroke:#1a7f37,color:#044f1e
+```
+
+</details>
+
 ## Skills covered
 
 | Skill | Projects |
@@ -733,7 +775,8 @@ flowchart LR
 | Optimization and simulation | [07](#07--battery-optimization), [08](#08--project-risk-simulation) |
 | Statistics: CIs, power, calibration, multiple testing | [01](#01--load-forecasting), [03](#03--survival-analysis), [13](#13--llm-fine-tuning-vs-prompting), [17](#17--ab-testing) |
 | Responsible AI: fairness and subgroup audits | [14](#14--credit-risk-and-fairness), [15](#15--hospital-readmission) |
-| Production: APIs, Docker, MLflow, monitoring, tests | [01](#01--load-forecasting), [02](#02--failure-prediction-deployed) |
+| Production: APIs, Docker, MLflow, monitoring, tests | [01](#01--load-forecasting), [02](#02--failure-prediction-deployed), [18](#18--public-records-crawler) |
+| Data engineering: crawling, ETL, PostGIS, data quality | [18](#18--public-records-crawler) |
 
 ## Tech stack
 
@@ -743,6 +786,7 @@ flowchart LR
 - **Deep learning and NLP:** PyTorch, Hugging Face Transformers, PEFT (LoRA), sentence-transformers, BM25
 - **LLMs:** Claude (prompting, vision, grading), Inspect evals
 - **Recommenders and optimisation:** implicit (ALS), linear and mixed-integer programming (HiGHS)
+- **Data engineering:** PostgreSQL/PostGIS, psycopg, ArcGIS REST and Socrata APIs, Playwright, pdfplumber
 - **Production:** FastAPI, Docker, MLflow, pytest, ruff, uv, GitHub Actions
 
 ## Contact
